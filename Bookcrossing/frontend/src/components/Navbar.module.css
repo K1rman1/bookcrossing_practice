@@ -1,0 +1,500 @@
+.navbar {
+  background: rgba(0, 0, 0, 0.1);
+  color: white;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 0, 0, 0.1);
+  border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, rgba(255, 0, 0, 0.05), rgba(255, 215, 0, 0.05)),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Бургер меню */
+.burgerMenu {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1000;
+}
+
+.burgerLine {
+  width: 25px;
+  height: 3px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.burgerLineActive:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burgerLineActive:nth-child(2) {
+  opacity: 0;
+}
+
+.burgerLineActive:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Мобильное меню */
+.mobileMenu {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(15px);
+  border-top: 2px solid rgba(255, 0, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 0, 0, 0.4);
+  padding: 2rem 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 999;
+}
+
+.mobileMenuActive {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.navLogo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 15px rgba(255, 0, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+  animation: liquidGlass 4s ease-in-out infinite alternate;
+}
+
+.navLogo:hover {
+  color: #ffffff;
+  text-shadow: 0 0 25px rgba(255, 0, 0, 1), 0 0 50px rgba(255, 215, 0, 0.8);
+  transform: scale(1.05);
+}
+
+.navMenu {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.navLink {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  padding: 10px 20px;
+  border-radius: 8px;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.4);
+}
+
+.navLink:hover {
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255, 0, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.navBtn {
+  background: #ff0000;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.navBtn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.8), inset 0 0 20px rgba(255, 215, 0, 0.5);
+  background: #ffd700;
+  color: #000000;
+}
+
+.navUser {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.navGuest {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.uploadModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.uploadModalContent {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.uploadModalContent h3 {
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+}
+
+.uploadInput {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #dee2e6;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.uploadCancel {
+  background-color: #e74c3c;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.uploadCancel:hover {
+  background-color: #c0392b;
+}
+
+.booksGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.bookCard {
+  background: white;
+  padding: 0.5rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.bookCard:hover {
+  transform: translateY(-3px);
+}
+
+.bookCover {
+  height: 150px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bookCoverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookCoverPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+  border: 2px dashed #dee2e6;
+  border-radius: 4px;
+  position: relative;
+}
+
+.coverUploadInput {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.coverLoading {
+  color: #6c757d;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.bookCard h3 {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.bookAuthor {
+  color: #666;
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-bottom: 0.25rem;
+}
+
+.bookGenre {
+  color: #3498db;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.bookCondition {
+  color: #27ae60;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.bookCard {
+  background: white;
+  padding: 0.5rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.bookCard:hover {
+  transform: translateY(-3px);
+}
+
+.bookCover {
+  height: 150px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bookCoverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookCoverPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+  border: 2px dashed #dee2e6;
+  border-radius: 4px;
+  position: relative;
+}
+
+.coverUploadInput {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.coverLoading {
+  color: #6c757d;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.bookCard h3 {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.bookAuthor {
+  color: #666;
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-bottom: 0.25rem;
+}
+
+.bookGenre {
+  color: #3498db;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.bookCondition {
+  color: #27ae60;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Responsive styles */
+@media (max-width: 720px) {
+  /* Показываем бургер меню */
+  .burgerMenu {
+    display: flex;
+  }
+  
+  /* Скрываем десктоп меню */
+  .navMenu {
+    display: none;
+  }
+  
+  /* Мобильное меню */
+  .mobileMenu {
+    display: flex;
+  }
+  
+  .navContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: auto;
+  }
+  
+  .navLogo {
+    font-size: 1.3rem;
+  }
+  
+  .navLink {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    border-radius: 8px;
+  }
+  
+  .navLink:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 0, 0, 0.4);
+    transform: translateX(5px);
+  }
+  
+  .navBtn {
+    width: 90%;
+    margin: 0 auto;
+    display: block;
+  }
+  
+  .navUser, .navGuest {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+}
+
+/* Для очень маленьких экранов (320px) */
+@media (max-width: 320px) {
+  .burgerMenu {
+    padding: 8px;
+  }
+  
+  .burgerLine {
+    width: 20px;
+    height: 2px;
+  }
+  
+  .mobileMenu {
+    top: 60px;
+    padding: 1.5rem 0;
+  }
+  
+  .navLink {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .navBtn {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .navLogo {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  /* :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  } */
+  button {
+    background-color: #858484;
+  }
+}

@@ -1,0 +1,268 @@
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  min-width: 300px;
+  max-width: 400px;
+  animation: slideIn 0.3s ease-out;
+  border: 1px solid rgba(100, 100, 100, 0.3);
+  backdrop-filter: blur(5px);
+  color: #ffffff;
+  margin-top: 120px;
+}
+
+.booksGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.bookCard {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 255, 255, 0.1), inset 0 0 5px rgba(255, 0, 255, 0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+.bookCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 0, 0, 0.5);
+  box-shadow: 0 6px 15px rgba(255, 0, 0, 0.3), inset 0 0 8px rgba(255, 215, 0, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.bookCover {
+  height: 150px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bookCoverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookCoverPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  position: relative;
+}
+
+.coverUploadInput {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.coverLoading {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  text-align: center;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+}
+
+.bookCard h3 {
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+}
+
+.bookAuthor {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+}
+
+.bookGenre {
+  color: rgba(52, 152, 219, 0.8);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 0 4px rgba(52, 152, 219, 0.4);
+}
+
+.bookCondition {
+  color: rgba(39, 174, 96, 0.8);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-shadow: 0 0 4px rgba(39, 174, 96, 0.4);
+}
+
+.notification.success {
+  border-left-color: rgba(39, 174, 96, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(39, 174, 96, 0.2);
+}
+
+.notification.error {
+  border-left-color: rgba(231, 76, 60, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(231, 76, 60, 0.2);
+}
+
+.notification.warning {
+  border-left-color: rgba(243, 156, 18, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(243, 156, 18, 0.2);
+}
+
+.notification.info {
+  border-left-color: rgba(52, 152, 219, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(52, 152, 219, 0.2);
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.message {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+}
+
+.closeBtn {
+  background: #ffffff;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.closeBtn:hover{
+    background: #ffc6ac;
+}
+
+.closeBtn::before,
+.closeBtn::after {
+  content: '';
+  position: absolute;
+  background: #333333;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.closeBtn::before {
+  width: 16px;
+  height: 2px;
+  transform: rotate(45deg);
+}
+
+.closeBtn::after {
+  width: 16px;
+  height: 2px;
+  transform: rotate(-45deg);
+}
+
+.closeBtn:active {
+  background: #e0e0e0;
+  transform: scale(0.95);
+}
+
+
+.progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: currentColor;
+  animation: progress 5s linear;
+}
+
+.notification.success .progress::after {
+  color: rgba(39, 174, 96, 0.8);
+}
+
+.notification.error .progress::after {
+  color: rgba(231, 76, 60, 0.8);
+}
+
+.notification.warning .progress::after {
+  color: rgba(243, 156, 18, 0.8);
+}
+
+.notification.info .progress::after {
+  color: rgba(52, 152, 219, 0.8);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 480px) {
+  .notification {
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+  }
+}

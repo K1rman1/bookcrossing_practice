@@ -1,0 +1,576 @@
+.profile {
+  padding: 0;
+  width: 100vw;
+  margin: 0;
+  min-height: 100vh;
+  background: #000;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.profile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 0, 0, 0.1) 0%, transparent 20%),
+    radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 20%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.profileHeader {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+  box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.1);
+}
+
+.profileHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.profileHeader::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 15px);
+  z-index: -2;
+}
+
+.profileHeader h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.6);
+  animation: liquidGlass 4s ease-in-out infinite alternate;
+}
+
+.profileInfo {
+  max-width: 1000px;
+  margin: 0 auto 20px;
+  padding: 20px;
+  position: relative;
+}
+
+.profileCard {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  margin-bottom: 20px;
+}
+
+.profileCard h2 {
+  color: #ffffff;
+  margin: 0 0 15px 0;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.infoLabel {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.infoValue {
+  color: #ffffff;
+  font-size: 0.9rem;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+  text-align: right;
+  flex: 1;
+  margin-left: 10px;
+}
+
+.booksGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.bookCard {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2), inset 0 0 8px rgba(100, 100, 100, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bookCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 30% 70%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.bookCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(255, 255, 255, 0.01) 0px,
+      rgba(255, 255, 255, 0.01) 1px,
+      transparent 1px,
+      transparent 15px);
+  z-index: -2;
+}
+
+.bookCard:hover {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 0, 0, 0.2), 0 0 10px rgba(255, 215, 0, 0.3);
+  border-color: rgba(150, 150, 150, 0.3);
+  animation: liquidGlassElements 2s ease-in-out infinite;
+}
+
+.bookCover {
+  width: 100%;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.bookCoverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.bookCard:hover .bookCoverImage {
+  transform: scale(1.05);
+}
+
+.bookCoverPlaceholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.bookDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bookCard h3 {
+  color: #ffffff;
+  margin: 0;
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.6), 0 0 16px rgba(255, 215, 0, 0.4);
+  line-height: 1.3;
+}
+
+.bookAuthor {
+  color: rgba(0, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin: 0;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.6);
+}
+
+.bookGenre {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  margin: 0;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+}
+
+.bookCondition {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  margin: 0;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(100, 100, 100, 0.3);
+  background: rgba(100, 100, 100, 0.2);
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+  box-shadow: 0 0 10px rgba(100, 100, 100, 0.2);
+  align-self: flex-start;
+}
+
+.statusBadge.available {
+  border-color: rgba(40, 167, 69, 0.5);
+  background: rgba(40, 167, 69, 0.2);
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(40, 167, 69, 0.8);
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+}
+
+.statusBadge.reserved {
+  border-color: rgba(255, 193, 7, 0.5);
+  background: rgba(255, 193, 7, 0.2);
+  color: #000000;
+  text-shadow: 0 0 6px rgba(255, 193, 7, 0.8);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+.orderItem {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  transition: all 0.3s ease;
+}
+
+.orderItem:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2), inset 0 0 8px rgba(255, 0, 0, 0.1), 0 0 8px rgba(255, 215, 0, 0.2);
+  border-color: rgba(150, 150, 150, 0.3);
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 15px;
+}
+
+.orderHeader h3 {
+  color: #ffffff;
+  margin: 0;
+  font-size: 1.2rem;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.6), 0 0 16px rgba(255, 215, 0, 0.4);
+  flex: 1;
+}
+
+.orderDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orderInfo .infoRow {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.noBooks, .noOrders {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.noBooks p, .noOrders p {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-size: 1rem;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+  font-style: italic;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.uploadModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.uploadModalContent {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  border: 1px solid rgba(100, 100, 100, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.formActions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.cancelBtn, .saveBtn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.cancelBtn {
+  background: rgba(108, 117, 125, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(108, 117, 125, 0.4);
+  box-shadow: 0 0 10px rgba(108, 117, 125, 0.2);
+}
+
+.cancelBtn:hover {
+  background: rgba(108, 117, 125, 0.4);
+  border-color: rgba(108, 117, 125, 0.8);
+  box-shadow: 0 0 20px rgba(108, 117, 125, 0.5);
+  transform: translateY(-2px);
+}
+
+.saveBtn {
+  background: rgba(0, 123, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(0, 123, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+}
+
+.saveBtn:hover {
+  background: rgba(0, 123, 255, 0.4);
+  border-color: rgba(0, 123, 255, 0.8);
+  box-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.saveBtn:disabled {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.coverUploadInput {
+  display: none;
+}
+
+.bookCoverPlaceholder:hover {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes liquidGlass {
+  0% {
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+    transform: translateY(0px);
+  }
+
+  50% {
+    text-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6);
+    transform: translateY(-2px);
+  }
+
+  100% {
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes liquidGlassElements {
+  0% {
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3), inset 0 0 8px rgba(255, 215, 0, 0.15);
+    transform: translateY(0px);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.5), inset 0 0 15px rgba(255, 215, 0, 0.25);
+    transform: translateY(-1px);
+  }
+
+  100% {
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3), inset 0 0 8px rgba(255, 215, 0, 0.15);
+    transform: translateY(0px);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .profileHeader {
+    padding: 30px 20px;
+  }
+  
+  .profileHeader h1 {
+    font-size: 2rem;
+  }
+  
+  .profileInfo {
+    padding: 15px;
+  }
+  
+  .profileCard {
+    padding: 15px;
+  }
+  
+  .bookCard {
+    padding: 12px;
+  }
+  
+  .bookCover {
+    height: 150px;
+  }
+  
+  .orderItem {
+    padding: 12px;
+  }
+  
+  .orderHeader h3 {
+    font-size: 1.1rem;
+  }
+}
+
+.uploadModalContent h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+}
+
+.formActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.cancelBtn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.saveBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.saveBtn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.coverUploadInput {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #007bff;
+}

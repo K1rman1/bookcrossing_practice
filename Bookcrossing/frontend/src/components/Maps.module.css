@@ -1,0 +1,787 @@
+.maps {
+  padding: 0;
+  width: 100vw;
+  margin: 0;
+  min-height: 100vh;
+  background: #000;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.maps::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 0, 0, 0.1) 0%, transparent 20%),
+    radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 20%);
+  pointer-events: none;
+  z-index: 0;
+}
+.btnPrimary{
+  background-color: rgb(64, 65, 65);
+  margin-top: 10px;
+}
+.mapHeader {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+  box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.1);
+}
+
+.mapHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.mapHeader::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 15px);
+  z-index: -2;
+}
+
+.mapHeader h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.6);
+  animation: liquidGlass 4s ease-in-out infinite alternate;
+}
+
+.bookingFormContainer {
+  max-width: 1400px;
+  margin: 0 auto 20px;
+  padding: 20px;
+  position: relative;
+}
+
+.selectedBookInfo {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  border-left: 4px solid rgba(0, 255, 255, 0.5);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.selectedBookInfo h2 {
+  margin: 0 0 15px 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+.bookDetails {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.bookCoverImage {
+  width: 100px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.bookCoverImage:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.bookCoverPlaceholder {
+  width: 100px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.bookInfo {
+  flex: 1;
+}
+
+.bookInfo h3 {
+  margin: 0 0 8px 0;
+  color: rgba(0, 255, 255, 0.8);
+  font-size: 1.4rem;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+.bookInfo p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1rem;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+.noBookSelected {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.noBookSelected h2 {
+  margin: 0 0 10px 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.5rem;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.noBookSelected p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.3);
+}
+
+.bookingPanel {
+  margin-top: 20px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  border-left: 4px solid rgba(0, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.selectedLocationInfo {
+  flex: 1;
+}
+
+.selectedLocationInfo h3 {
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.6), 0 0 16px rgba(255, 215, 0, 0.4);
+}
+
+.selectedLocationInfo p {
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+.bookingActions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.changeLocationBtn {
+  background: rgba(255, 215, 0, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+  align-self: flex-end;
+}
+
+.changeLocationBtn:hover {
+  background: rgba(255, 215, 0, 0.4);
+  border-color: rgba(255, 215, 0, 0.8);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.requestBtn {
+  background: #ff0000;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5), inset 0 0 15px rgba(255, 215, 0, 0.3);
+  align-self: center;
+}
+
+.requestBtn:hover {
+  transform: translateY(-3px) rotate(3deg) scale(1.1);
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.8), inset 0 0 25px rgba(255, 215, 0, 0.5);
+  background: #ffd700;
+  color: #000000;
+}
+
+.requestBtn:disabled {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.mapContainer {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  backdrop-filter: blur(5px);
+  margin: 0 auto 20px;
+  max-width: 1400px;
+}
+
+.searchSection {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-top: 1px solid rgba(255, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 0, 0, 0.2);
+}
+
+.searchContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.searchGroup {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 400px;
+  min-width: 250px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.1), inset 0 0 5px rgba(255, 0, 255, 0.1);
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.3), inset 0 0 8px rgba(255, 215, 0, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.clearBtn {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 0, 0, 0.4);
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+}
+
+.clearBtn:hover {
+  background: rgba(255, 0, 0, 0.4);
+  border-color: rgba(255, 0, 0, 0.8);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.locationsList {
+  max-width: 1000px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+.locationsList::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.05), rgba(255, 0, 255, 0.05));
+  z-index: -1;
+}
+
+.locationsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.locationsHeader h2 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+  position: relative;
+  z-index: 1;
+  animation: liquidGlass 4s ease-in-out infinite alternate;
+  margin: 0;
+}
+
+.filterInfo {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+.locationsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.locationCard {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2), inset 0 0 8px rgba(100, 100, 100, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.locationCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 30% 70%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.locationCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(255, 255, 255, 0.01) 0px,
+      rgba(255, 255, 255, 0.01) 1px,
+      transparent 1px,
+      transparent 15px);
+  z-index: -2;
+}
+
+.locationCard:hover {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 0, 0, 0.2), 0 0 10px rgba(255, 215, 0, 0.3);
+  border-color: rgba(150, 150, 150, 0.3);
+  animation: liquidGlassElements 2s ease-in-out infinite;
+}
+
+.locationCard.selected {
+  border: 2px solid rgba(0, 255, 255, 0.5);
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(255, 0, 255, 0.2);
+}
+
+.locationCard.unavailable {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.locationCard.unavailable:hover {
+  transform: none;
+  animation: none;
+}
+
+.locationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.locationHeader h3 {
+  color: #ffffff;
+  font-size: 1rem;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.6), 0 0 12px rgba(255, 215, 0, 0.4);
+  line-height: 1.2;
+  margin: 0;
+  flex: 1;
+}
+
+.locationDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.locationInfo {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.infoRow:last-child {
+  margin-bottom: 0;
+}
+
+.infoLabel {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.infoValue {
+  color: #ffffff;
+  font-size: 0.8rem;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+  text-align: right;
+  flex: 1;
+  margin-left: 8px;
+}
+
+.locationDescription {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.locationDescription p {
+  color: #ffffff;
+  margin: 0;
+  font-size: 0.8rem;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.4);
+  line-height: 1.3;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.unavailableBadge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  background: rgba(255, 0, 0, 0.2);
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.8);
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+  margin-top: 10px;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.requestModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.requestModalContent {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  border: 1px solid rgba(100, 100, 100, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+}
+.requestModalContent select{
+  max-width: 60%;
+  white-space: nowrap;
+  overflow: hidden;
+ text-overflow: ellipsis; 
+}
+.closeBtn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ffffff;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.closeBtn::before,
+.closeBtn::after {
+  content: '';
+  position: absolute;
+  background: #333333;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.closeBtn::before {
+  width: 16px;
+  height: 2px;
+  transform: rotate(45deg);
+}
+
+.closeBtn::after {
+  width: 16px;
+  height: 2px;
+  transform: rotate(-45deg);
+}
+
+.closeBtn:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.closeBtn:active {
+  background: #e0e0e0;
+  transform: scale(0.95);
+}
+
+.authRequired {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.authRequired p {
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+.loginBtn {
+  background: rgba(255, 215, 0, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.loginBtn:hover {
+  background: rgba(255, 215, 0, 0.4);
+  border-color: rgba(255, 215, 0, 0.8);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.locationHint {
+  background: rgba(0, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(100, 100, 100, 0.1);
+  backdrop-filter: blur(5px);
+  margin-top: 20px;
+
+}
+
+.locationHint p {
+  color: rgba(0, 255, 255, 0.9);
+  margin: 0;
+  font-size: 1rem;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+@keyframes liquidGlass {
+  0% {
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+    transform: translateY(0px);
+  }
+
+  50% {
+    text-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6);
+    transform: translateY(-2px);
+  }
+
+  100% {
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes liquidGlassElements {
+  0% {
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3), inset 0 0 8px rgba(255, 215, 0, 0.15);
+    transform: translateY(0px);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.5), inset 0 0 15px rgba(255, 215, 0, 0.25);
+    transform: translateY(-1px);
+  }
+
+  100% {
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3), inset 0 0 8px rgba(255, 215, 0, 0.15);
+    transform: translateY(0px);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .mapHeader {
+    padding: 30px 20px;
+  }
+  
+  .mapHeader h1 {
+    font-size: 2rem;
+  }
+  
+  .bookingFormContainer {
+    padding: 15px;
+  }
+  
+  .bookingPanel {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .mapContainer {
+    height: 400px;
+  }
+  
+  .searchInput {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .locationsList {
+    padding: 15px;
+  }
+  
+  .locationCard {
+    padding: 15px;
+  }
+  
+  .locationCard h3 {
+    font-size: 1.1rem;
+  }
+}
